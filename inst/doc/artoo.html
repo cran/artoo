@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Get started with artoo</title>
+<style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Get started with artoo</h1>
+
+</header>
+
+
+<p>This guide walks the whole artoo round-trip once, on the bundled demo data. A <strong>spec</strong> plus your <strong>data</strong> go through <code>apply_spec()</code>, write to a <strong>file</strong>, and read back <strong>identical</strong> — that loop is artoo’s lossless guarantee. Every step below runs as-is; there is nothing to download.</p>
+<h2 id="the-round-trip-at-a-glance">The round-trip at a glance</h2>
+<div class="rt-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 1040 250" width="100%" role="img" aria-label="The artoo lossless round-trip: spec plus data go through apply_spec (scaffold, coerce, order, sort, stamp), then write to a file, then read back to identical data; set_type and check_spec fix and inspect the spec, and the whole loop is lossless, so what you read back equals what you wrote.">
+  <defs>
+    <marker id="rt-arrow" markerwidth="10" markerheight="10" refx="7" refy="3" orient="auto" markerunits="userSpaceOnUse">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#94a3b8" />
+    </marker>
+    <marker id="rt-arrow-blue" markerwidth="11" markerheight="11" refx="7.5" refy="3.2" orient="auto" markerunits="userSpaceOnUse">
+      <path d="M0,0 L7.5,3.2 L0,6.4 Z" fill="#3b82f6" />
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="248" fill="#ffffff" stroke="#efefef" stroke-width="2" />
+  <text x="99" y="32" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif" font-size="10.5" fill="#64748b">fix · inspect the spec</text>
+  <text x="99" y="51" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#1e293b">set_type() · check_spec()</text>
+  <line x1="99" y1="60" x2="99" y2="83" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#rt-arrow)"></line>
+  <g stroke="#94a3b8" stroke-width="1.8">
+    <line x1="176" y1="112" x2="207" y2="112" marker-end="url(#rt-arrow)"></line>
+    <line x1="382" y1="112" x2="413" y2="112" marker-end="url(#rt-arrow)"></line>
+    <line x1="538" y1="112" x2="569" y2="112" marker-end="url(#rt-arrow)"></line>
+    <line x1="666" y1="112" x2="697" y2="112" marker-end="url(#rt-arrow)"></line>
+    <line x1="822" y1="112" x2="853" y2="112" marker-end="url(#rt-arrow)"></line>
+  </g>
+  <rect x="24" y="86" width="150" height="52" fill="#f9f9f9" stroke="#e5e7eb" stroke-width="1.5" />
+  <text x="99" y="112" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#1e293b">spec + data</text>
+  <rect x="210" y="86" width="170" height="52" fill="#3b82f6" stroke="#2563eb" stroke-width="1.5" />
+  <text x="295" y="112" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14.5" font-weight="600" fill="#ffffff">apply_spec()</text>
+  <text x="295" y="160" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif" font-size="11" fill="#64748b">scaffold · coerce · order · sort · stamp</text>
+  <rect x="416" y="86" width="120" height="52" fill="#f9f9f9" stroke="#e5e7eb" stroke-width="1.5" />
+  <text x="476" y="112" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#1e293b">write_*()</text>
+  <rect x="572" y="86" width="92" height="52" fill="#eef3fb" stroke="#c7dbff" stroke-width="1.5" />
+  <text x="618" y="112" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#1e3a5f">file</text>
+  <rect x="700" y="86" width="120" height="52" fill="#f9f9f9" stroke="#e5e7eb" stroke-width="1.5" />
+  <text x="760" y="112" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#1e293b">read_*()</text>
+  <rect x="856" y="86" width="160" height="52" fill="#f9f9f9" stroke="#e5e7eb" stroke-width="1.5" />
+  <text x="936" y="112" text-anchor="middle" dominant-baseline="central" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#1e293b">identical data</text>
+  <path d="M936,140 V202 H99 V143" fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#rt-arrow-blue)" />
+  <text x="517" y="228" text-anchor="middle" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif" font-size="13" font-weight="600" fill="#3b82f6">lossless round-trip — what you read back equals what you wrote</text>
+</svg>
+</div>
+<h2 id="get-a-spec">1. Get a spec</h2>
+<p>A <code>artoo_spec</code> is the canonical description of your datasets: variables, CDISC data types, lengths, labels, controlled-terminology codelists, and sort keys — always for exactly <strong>one</strong> CDISC standard. <code>read_spec()</code> reads one from Define-XML, a Pinnacle 21 workbook, or artoo’s native JSON; <code>artoo_spec()</code> assembles one from metadata frames.</p>
+<p>The package bundles ready-made specs built from the official CDISC Define-XML 2.1 release examples — <code>adam_spec</code> for ADaM (ADSL, ADAE) and <code>sdtm_spec</code> for SDTM (DM, VS, TS, SUPPDM). Each also ships as a P21 workbook you can open in Excel:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>adam_spec</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;artoo_spec&gt;
+Study: CDISC-Sample
+Standard: ADaMIG 1.1
+Datasets:  2
+Variables: 104
+Codelists: 30
+Methods: 54
+Comments: 22
+Documents: 9
+Spec for: ADSL, ADAE</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>p21 <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;adam-spec.xlsx&quot;</span>, <span class="at">package =</span> <span class="st">&quot;artoo&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">identical</span>(<span class="fu">spec_standard</span>(<span class="fu">read_spec</span>(p21)), <span class="fu">spec_standard</span>(adam_spec))</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
+<p>Because <code>read_spec()</code> and <code>write_spec()</code> are inverses on each format, format conversion is one composition — Define-XML in, P21 workbook out:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read_spec</span>(<span class="st">&quot;define.xml&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">write_spec</span>(<span class="st">&quot;spec.xlsx&quot;</span>)</span></code></pre></div>
+<h2 id="apply-the-spec">2. Apply the spec</h2>
+<p><code>apply_spec()</code> is the conform pipeline: it coerces each column to its CDISC data type, orders the columns, sorts by the dataset keys, and stamps the result with its metadata. A variable the spec declares but the data lacks is reported, never fabricated as an empty column. The input is never mutated, no column is ever dropped, and a coercion that would damage values aborts before it runs — with two honest one-line exits: keep the wider source type with <code>apply_spec(..., on_coercion_loss = &quot;keep&quot;)</code>, or retype the spec with <code>set_type()</code>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>adsl <span class="ot">&lt;-</span> <span class="fu">apply_spec</span>(cdisc_adsl, adam_spec, <span class="st">&quot;ADSL&quot;</span>)</span></code></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>6 variables the spec declares are absent from the data (not added): `TRTDURD`,
+`DISONDT`, `EOSSTT`, `DCSREAS`, `EOSDISP`, and `MMS1TSBL`.
+ℹ See `conformance(x)` for the findings.</code></pre>
+</div>
+</div>
+<p>The conformance findings ride along on the result — read them back as a frame with <code>conformance()</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(<span class="fu">conformance</span>(adsl))</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 12</code></pre>
+</div>
+</div>
+<p>The pipeline is standard-neutral: an SDTM domain conforms identically — only the spec and the dataset change.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>dm <span class="ot">&lt;-</span> <span class="fu">apply_spec</span>(cdisc_dm, sdtm_spec, <span class="st">&quot;DM&quot;</span>)</span></code></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>1 variable the spec declares is absent from the data (not added): `BRTHDTC`.
+ℹ See `conformance(x)` for the findings.</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(<span class="fu">conformance</span>(dm))</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 14</code></pre>
+</div>
+</div>
+<h2 id="inspect-the-columns">3. Inspect the columns</h2>
+<p><code>columns()</code> is the quick look a SAS programmer expects from <code>PROC CONTENTS</code>: one row per variable with position, type, length, format, label, and the CDISC key sequence. It works on a conformed frame, any plain data frame, or a file path:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">columns</span>(adsl)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;artoo_columns&gt; ADSL -- 48 variables, 60 obs
+#   Variable  Type  Len  Format  Label                                     Key
+1   STUDYID   Char  12           Study Identifier                          1
+2   USUBJID   Char  11           Unique Subject Identifier                 2
+3   SUBJID    Char  4            Subject Identifier for the Study
+4   SITEID    Char  3            Study Site Identifier
+5   SITEGR1   Char  3            Pooled Site Group 1
+6   ARM       Char  20           Description of Planned Arm
+7   TRT01P    Char  20           Planned Treatment for Period 01
+8   TRT01PN   Num                Planned Treatment for Period 01 (N)
+9   TRT01A    Char  20           Actual Treatment for Period 01
+10  TRT01AN   Num                Actual Treatment for Period 01 (N)
+11  TRTSDT    Num        DATE9.  Date of First Exposure to Treatment
+12  TRTEDT    Num        DATE9.  Date of Last Exposure to Treatment
+13  AVGDD     Num        5.1     Avg Daily Dose (as planned)
+14  CUMDOSE   Num        8.1     Cumulative Dose (as planned)
+15  AGE       Num                Age
+16  AGEGR1    Char  5            Pooled Age Group 1
+17  AGEGR1N   Num                Pooled Age Group 1 (N)
+18  AGEU      Char  5            Age Units
+19  RACE      Char  32           Race
+20  RACEN     Num                Race (N)
+21  SEX       Char  1            Sex
+22  ETHNIC    Char  22           Ethnicity
+23  SAFFL     Char  1            Safety Population Flag
+24  ITTFL     Char  1            Intent-To-Treat Population Flag
+25  EFFFL     Char  1            Efficacy Population Flag
+26  COMP8FL   Char  1            Completers of Week 8 Population Flag
+27  COMP16FL  Char  1            Completers of Week 16 Population Flag
+28  COMP24FL  Char  1            Completers of Week 24 Population Flag
+29  DISCONFL  Char  1            Subject Discontinued Study Flag
+30  DSRAEFL   Char  1            Subject Discontinued due to AE Flag
+31  DTHFL     Char  1            Subject Death Flag
+32  BMIBL     Num        5.1     Baseline BMI (kg/m^2)
+33  BMIBLGR1  Char  6            Pooled Baseline BMI Group 1
+34  HEIGHTBL  Num        6.1     Baseline Height (cm)
+35  WEIGHTBL  Num        6.1     Baseline Weight (kg)
+36  EDUCLVL   Num                Years of Education
+37  DURDIS    Num        6.1     Duration of Disease (Months)
+38  DURDSGR1  Char  4            Pooled Disease Duration Group 1
+39  VISIT1DT  Num        DATE9.  Date of Visit 1
+40  RFSTDTC   Char  10           Subject Reference Start Date/Time
+41  RFENDTC   Char  10           Subject Reference End Date/Time
+42  VISNUMEN  Num                End of Trt Visit (Vis 12 or Early Term.)
+43  RFENDT    Num                Date of Discontinuation/Completion
+44  TRTDUR    Num
+45  DISONSDT  Num        DATE9.
+46  DCDECOD   Char  27
+47  DCREASCD  Char  18
+48  MMSETOT   Num</code></pre>
+</div>
+</div>
+<h2 id="write-to-any-format-losslessly">4. Write to any format — losslessly</h2>
+<p>Every writer carries the full metadata model, so the write is lossless by construction. The writers return their input invisibly, so one conformed frame fans out to every deliverable:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>xpt <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.xpt&quot;</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>json <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.json&quot;</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>adsl <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_xpt</span>(xpt) <span class="sc">|&gt;</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_json</span>(json)</span></code></pre></div>
+</div>
+<p>Any file converts to any other without re-applying the spec — the metadata travels inside (or beside) the container:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>parquet <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.parquet&quot;</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_parquet</span>(<span class="fu">read_json</span>(json), parquet)</span></code></pre></div>
+</div>
+<h2 id="read-back-intact">5. Read back, intact</h2>
+<p>Reading restores the values, the R classes (dates as <code>Date</code>, times as <code>hms</code>), the labels, and the metadata — identically from every format:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>back <span class="ot">&lt;-</span> <span class="fu">read_json</span>(json)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">get_meta</span>(back)<span class="sc">@</span>dataset<span class="sc">$</span>records</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 60</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">columns</span>(back)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;artoo_columns&gt; ADSL -- 48 variables, 60 obs
+#   Variable  Type  Len  Format  Label                                     Key
+1   STUDYID   Char  12           Study Identifier                          1
+2   USUBJID   Char  11           Unique Subject Identifier                 2
+3   SUBJID    Char  4            Subject Identifier for the Study
+4   SITEID    Char  3            Study Site Identifier
+5   SITEGR1   Char  3            Pooled Site Group 1
+6   ARM       Char  20           Description of Planned Arm
+7   TRT01P    Char  20           Planned Treatment for Period 01
+8   TRT01PN   Num                Planned Treatment for Period 01 (N)
+9   TRT01A    Char  20           Actual Treatment for Period 01
+10  TRT01AN   Num                Actual Treatment for Period 01 (N)
+11  TRTSDT    Num        DATE9.  Date of First Exposure to Treatment
+12  TRTEDT    Num        DATE9.  Date of Last Exposure to Treatment
+13  AVGDD     Num        5.1     Avg Daily Dose (as planned)
+14  CUMDOSE   Num        8.1     Cumulative Dose (as planned)
+15  AGE       Num                Age
+16  AGEGR1    Char  5            Pooled Age Group 1
+17  AGEGR1N   Num                Pooled Age Group 1 (N)
+18  AGEU      Char  5            Age Units
+19  RACE      Char  32           Race
+20  RACEN     Num                Race (N)
+21  SEX       Char  1            Sex
+22  ETHNIC    Char  22           Ethnicity
+23  SAFFL     Char  1            Safety Population Flag
+24  ITTFL     Char  1            Intent-To-Treat Population Flag
+25  EFFFL     Char  1            Efficacy Population Flag
+26  COMP8FL   Char  1            Completers of Week 8 Population Flag
+27  COMP16FL  Char  1            Completers of Week 16 Population Flag
+28  COMP24FL  Char  1            Completers of Week 24 Population Flag
+29  DISCONFL  Char  1            Subject Discontinued Study Flag
+30  DSRAEFL   Char  1            Subject Discontinued due to AE Flag
+31  DTHFL     Char  1            Subject Death Flag
+32  BMIBL     Num        5.1     Baseline BMI (kg/m^2)
+33  BMIBLGR1  Char  6            Pooled Baseline BMI Group 1
+34  HEIGHTBL  Num        6.1     Baseline Height (cm)
+35  WEIGHTBL  Num        6.1     Baseline Weight (kg)
+36  EDUCLVL   Num                Years of Education
+37  DURDIS    Num        6.1     Duration of Disease (Months)
+38  DURDSGR1  Char  4            Pooled Disease Duration Group 1
+39  VISIT1DT  Num        DATE9.  Date of Visit 1
+40  RFSTDTC   Char  10           Subject Reference Start Date/Time
+41  RFENDTC   Char  10           Subject Reference End Date/Time
+42  VISNUMEN  Num                End of Trt Visit (Vis 12 or Early Term.)
+43  RFENDT    Num                Date of Discontinuation/Completion
+44  TRTDUR    Num
+45  DISONSDT  Num        DATE9.
+46  DCDECOD   Char  27
+47  DCREASCD  Char  18
+48  MMSETOT   Num</code></pre>
+</div>
+</div>
+<p>One honest caveat: the XPORT byte layout stores only name, label, length, and formats, so <code>columns()</code> on an <code>.xpt</code> path shows a blank <code>Key</code> — the key sequence (like codelist references) rides the metadata-carrying formats and the in-session frame, never the 1980s transport bytes.</p>
+<p>That round-trip identity is the whole point: what you submit is what you archived is what you analysed.</p>
+<h2 id="where-to-next">Where to next</h2>
+<ul>
+<li><a href="https://vthanik.github.io/artoo/articles/specs.html">Specifications</a> — read a spec from Define-XML or a workbook, inspect it with the <code>spec_*</code> accessors, and fix it in place with <code>set_type()</code> / <code>repair_spec()</code>.</li>
+<li><a href="https://vthanik.github.io/artoo/articles/conform.html">Conform &amp; validate</a> — <code>apply_spec()</code> in depth, then every conformance finding from <code>check_spec()</code> and <code>check_study()</code>, and the errors artoo raises.</li>
+<li><a href="https://vthanik.github.io/artoo/articles/convert.html">Formats &amp; lossless conversion</a> — any-to-any round trips, encodings, the <code>on_invalid</code> policy, and the qualification evidence a regulated pipeline needs.</li>
+<li><a href="https://vthanik.github.io/artoo/articles/recipes.html">Recipes</a> — end-to-end ADaM and SDTM builds, dates and <code>--DTC</code>, and codelist decoding, each rendered live on the demo data. ```</li>
+</ul>
+
+
+
+
+
+</body></html>
