@@ -1,7 +1,7 @@
-efdac7ed823f708609d649d6521015fa *DESCRIPTION
+abf8815c719f4c784e1d1faa860d9a0c *DESCRIPTION
 b232422df50f64377308ffcae2e3fd05 *LICENSE
 32cb0bca6566ec01d2c488d7ce94d938 *NAMESPACE
-bd4076cc64256087c490632e68da4f2c *NEWS.md
+cacb0f3d4e538eb5f8eb5f67400bdf93 *NEWS.md
 517f7b60cfeeee0da54d932c0d9cd3ed *R/aaa_class.R
 3a7b4605398330c4a837afc566050098 *R/aaa_codec_registry.R
 ec8e8ebfc99281bc9fe30727ec0b4620 *R/apply.R
@@ -66,7 +66,7 @@ c8eb2e14a0ea5c336d315a81221dbb7b *data/cdisc_suppdm.rda
 eff19bf2193f2b3453039cbec27fe851 *inst/extdata/sdtm-spec.xlsx
 fffc85a5d81bd9200786b7e04809b385 *inst/spec_rules.json
 46a718f1b9ea708b84b43e3bb3274669 *man/apply_spec.Rd
-a106938041f87c4e70a6d9f0e99758bc *man/artoo-package.Rd
+409878b043cada26ffd0057e111ac37a *man/artoo-package.Rd
 8a3077892e4a6e8ee88d2f44a2b1b265 *man/artoo_checks.Rd
 42ba23b44569dd2ce6f5bf8675ea8eae *man/artoo_encodings.Rd
 f9d92788a320b1931b816c790450d614 *man/artoo_formats.Rd
@@ -166,7 +166,7 @@ e3ef0a206408d77d60bd4c4595f93ec6 *tests/testthat/test-apply.R
 023e18d101cc30565c5507853a9a927c *tests/testthat/test-check_spec.R
 ff47faa1a5324b8c506ba70b3ebc732d *tests/testthat/test-check_study.R
 4f97d20df52bdc72323a5210f79977d5 *tests/testthat/test-checks.R
-a96ab2dcc8b4be40b10f8b0a582ae572 *tests/testthat/test-codec_json.R
+f4d9b50933994f4ab94c04e706094b80 *tests/testthat/test-codec_json.R
 f32e763ff3b68c4677fc740bcfb317b8 *tests/testthat/test-codec_ndjson.R
 20a158d22d70c7532cd0511d00ecae80 *tests/testthat/test-codec_parquet.R
 8a7204bfe06d10272aef44397812d6aa *tests/testthat/test-codec_xpt.R
