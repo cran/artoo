@@ -42,6 +42,19 @@ write_parquet(read_json(json), parquet)
 
 
 ## -----------------------------------------------------------------------------
+define <- file.path(tempdir(), "define.xml")
+write_spec(adam_spec, define)
+
+
+## -----------------------------------------------------------------------------
+validate_define(define)
+
+
+## -----------------------------------------------------------------------------
+lint_define(define)
+
+
+## -----------------------------------------------------------------------------
 back <- read_json(json)
 get_meta(back)@dataset$records
 columns(back)

@@ -263,10 +263,10 @@ Study: CDISC-Sample
 Standard: ADaMIG 1.1
 Datasets:  2
 Variables: 104
-Codelists: 30
-Methods: 54
-Comments: 22
-Documents: 9
+Codelists: 20
+Methods: 45
+Comments: 11
+Documents: 8
 Spec for: ADSL, ADAE</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>p21 <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;adam-spec.xlsx&quot;</span>, <span class="at">package =</span> <span class="st">&quot;artoo&quot;</span>)</span>
@@ -378,15 +378,63 @@ Spec for: ADSL, ADAE</code></pre>
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>parquet <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.parquet&quot;</span>)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_parquet</span>(<span class="fu">read_json</span>(json), parquet)</span></code></pre></div>
 </div>
+<h2 id="b.-write-the-define.xml">4b. Write the define.xml</h2>
+<p>The datasets are half of a submission; the other half is the Define-XML document that describes them. It is the same spec, written out:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>define <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">tempdir</span>(), <span class="st">&quot;define.xml&quot;</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">write_spec</span>(adam_spec, define)</span></code></pre></div>
+</div>
+<p>artoo schema-validates what it built before the file reaches its destination, so an invalid document never replaces a good one. Two checks read it back — <code>validate_define()</code> against the bundled CDISC schemas, and <code>lint_define()</code> for the reference integrity a schema cannot see:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">validate_define</span>(define)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>artoo Define-XML Schema Check
+=============================
+
+Summary
+-------
+Document: define.xml
+Define-XML version: 2.1
+Schema valid: yes
+
+No findings.</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">lint_define</span>(define)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>artoo Define-XML Reference Check
+================================
+
+Summary
+-------
+Document: define.xml
+Definitions: 198    References: 255
+External codelists (exempt from the orphan check): 2
+
+Findings Summary
+----------------
+  error    0
+  warning  2
+  note     0
+
+Warnings
+--------
+[define_orphan_leaf] Document LF.ADQSADAS is defined but nothing references it.
+[define_orphan_standard] Standard STD.5 is defined but nothing references it.</code></pre>
+</div>
+</div>
+<p>Two orphans, no dangling references. An orphan is something defined that nothing points at — here a leaf and a CDISC standard the pilot spec’s other datasets used — and the document is valid with them. A dangling reference, one pointing at nothing, is the error case.</p>
+<p>Pass <code>data =</code> and the datasets inform the document: a blank length is filled from the real maximum byte width, and value-level metadata is derived for the standard findings shapes. Pass <code>html = TRUE</code> and the document is also rendered through its own CDISC stylesheet, which matters because browsers are dropping XSLT support.</p>
 <h2 id="read-back-intact">5. Read back, intact</h2>
 <p>Reading restores the values, the R classes (dates as <code>Date</code>, times as <code>hms</code>), the labels, and the metadata — identically from every format:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>back <span class="ot">&lt;-</span> <span class="fu">read_json</span>(json)</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">get_meta</span>(back)<span class="sc">@</span>dataset<span class="sc">$</span>records</span></code></pre></div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>back <span class="ot">&lt;-</span> <span class="fu">read_json</span>(json)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">get_meta</span>(back)<span class="sc">@</span>dataset<span class="sc">$</span>records</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 60</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">columns</span>(back)</span></code></pre></div>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">columns</span>(back)</span></code></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;artoo_columns&gt; ADSL -- 48 variables, 60 obs
 #   Variable  Type  Len  Format  Label                                     Key
@@ -444,10 +492,10 @@ Spec for: ADSL, ADAE</code></pre>
 <p>That round-trip identity is the whole point: what you submit is what you archived is what you analysed.</p>
 <h2 id="where-to-next">Where to next</h2>
 <ul>
-<li><a href="https://vthanik.github.io/artoo/articles/specs.html">Specifications</a> — read a spec from Define-XML or a workbook, inspect it with the <code>spec_*</code> accessors, and fix it in place with <code>set_type()</code> / <code>repair_spec()</code>.</li>
+<li><a href="https://vthanik.github.io/artoo/articles/specs.html">Specifications</a> — read a spec from Define-XML or a workbook, inspect it with the <code>spec_*</code> accessors, fix it in place with <code>set_type()</code> / <code>repair_spec()</code>, and write it back out as Define-XML 2.0 or 2.1 — or as a blank workbook to fill in, with <code>write_template()</code>.</li>
 <li><a href="https://vthanik.github.io/artoo/articles/conform.html">Conform &amp; validate</a> — <code>apply_spec()</code> in depth, then every conformance finding from <code>check_spec()</code> and <code>check_study()</code>, and the errors artoo raises.</li>
 <li><a href="https://vthanik.github.io/artoo/articles/convert.html">Formats &amp; lossless conversion</a> — any-to-any round trips, encodings, the <code>on_invalid</code> policy, and the qualification evidence a regulated pipeline needs.</li>
-<li><a href="https://vthanik.github.io/artoo/articles/recipes.html">Recipes</a> — end-to-end ADaM and SDTM builds, dates and <code>--DTC</code>, and codelist decoding, each rendered live on the demo data. ```</li>
+<li><a href="https://vthanik.github.io/artoo/articles/recipes.html">Recipes</a> — end-to-end ADaM and SDTM builds, dates and <code>--DTC</code>, and codelist decoding, each rendered live on the demo data.</li>
 </ul>
 
 

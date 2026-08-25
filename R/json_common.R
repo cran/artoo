@@ -49,7 +49,10 @@
     inner <- substr(s, 2L, nchar(s) - 1L) # strip [ and ]
     parts <- strsplit(inner, ",", fixed = TRUE)[[1L]]
     if (length(parts) < n) {
-      parts <- c(parts, rep("", n - length(parts)))
+      # Defensive only: unquoted literals (numbers, null, booleans) never end
+      # in a separator, so strsplit cannot drop a trailing piece here (unlike
+      # the quoted path above, where a trailing "" does get dropped).
+      parts <- c(parts, rep("", n - length(parts))) # nocov
     }
     parts
   }
@@ -170,8 +173,10 @@
   if (!is.null(meta@dataset$encoding)) {
     dropped <- c(dropped, "the recorded source encoding")
   }
-  if (any(vapply(meta@columns, function(c) !is.null(c$informat), logical(1)))) {
-    dropped <- c(dropped, "informats")
+  for (f in names(.meta_ext_col_fields)) {
+    if (any(vapply(meta@columns, function(c) !is.null(c[[f]]), logical(1)))) {
+      dropped <- c(dropped, .meta_ext_col_fields[[f]])
+    }
   }
   if (length(dropped)) {
     .artoo_warn(
